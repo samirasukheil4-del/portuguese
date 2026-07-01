@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🇵🇹 Portuguese for beginners · English & Swahili + voice</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f6f3f0 0%, #e8e0da 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .main-card {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 247, 242, 0.85);
+            backdrop-filter: blur(6px);
+            border-radius: 48px;
+            padding: 2.2rem 2rem 2.8rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.3), inset 0 1px 3px rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 235, 220, 0.5);
+            transition: 0.25s ease;
+        }
+
+        h1 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 2.2rem;
+            letter-spacing: -0.5px;
+            color: #2d1f14;
+            margin-bottom: 0.3rem;
+            border-bottom: 3px dashed #d8c3b0;
+            padding-bottom: 0.6rem;
+        }
+
+        h1 small {
+            font-size: 1rem;
+            font-weight: 400;
+            margin-left: auto;
+            background: #b7a18b;
+            color: #fef6ef;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+        }
+
+        .subhead {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin: 0.5rem 0 1.8rem 0;
+            color: #4f3b2c;
+            font-weight: 400;
+            background: #ede3da;
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .subhead i {
+            margin-right: 6px;
+            color: #a67c64;
+        }
+
+        .subhead span {
+            background: #fffcf9;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02);
+        }
+
+        /* vocabulary grid */
+        .vocab-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 1.5rem 0 1.2rem;
+        }
+
+        .word-card {
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            border-radius: 40px;
+            padding: 0.9rem 1.8rem 0.9rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0,0,0,0.05);
+            transition: 0.15s;
+            border: 1px solid #f3e3d8;
+        }
+
+        .word-card:hover {
+            background: #fffbf9;
+            border-color: #dccbbc;
+            box-shadow: 0 10px 20px -8px rgba(80, 50, 30, 0.12);
+        }
+
+        .portuguese {
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: #3e2a1b;
+            letter-spacing: -0.3px;
+            min-width: 100px;
+        }
+
+        .portuguese i {
+            font-size: 0.9rem;
+            color: #b28b74;
+            margin-left: 8px;
+            cursor: default;
+        }
+
+        .translations {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.8rem 1.8rem;
+            flex: 2 1 280px;
+        }
+
+        .trans-item {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            font-size: 1rem;
+            background: #f7efe9;
+            padding: 0.2rem 1rem 0.2rem 1rem;
+            border-radius: 40px;
+            line-height: 1.6;
+        }
+
+        .trans-item .lang {
+            font-weight: 500;
+            color: #5a4030;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            opacity: 0.7;
+        }
+
+        .trans-item .text {
+            font-weight: 500;
+            color: #1f130b;
+        }
+
+        .trans-item .swahili-pronounce {
+            font-style: italic;
+            color: #634e3b;
+            background: #e8d9ce;
+            padding: 0.05rem 0.7rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        .voice-btn {
+            background: #cfbaa9;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            color: #2d1f14;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #f3e0d2;
+            flex-shrink: 0;
+        }
+
+        .voice-btn:hover {
+            background: #c7b09b;
+            color: #1d130c;
+            transform: scale(1.02);
+            box-shadow: 0 6px 12px rgba(90, 60, 40, 0.15);
+        }
+
+        .voice-btn:active {
+            transform: scale(0.94);
+            background: #b89f8a;
+        }
+
+        .voice-btn i {
+            pointer-events: none;
+        }
+
+        .info-note {
+            margin-top: 2.2rem;
+            font-size: 0.9rem;
+            background: #e8dbd1;
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            display: inline-block;
+            color: #3a2b1f;
+            backdrop-filter: blur(2px);
+        }
+
+        .info-note i {
+            margin-right: 10px;
+            color: #7a5f4b;
+        }
+
+        footer {
+            margin-top: 1.5rem;
+            color: #7c6857;
+            font-size: 0.8rem;
+            display: flex;
+            justify-content: flex-end;
+            border-top: 1px solid #ded0c4;
+            padding-top: 1.2rem;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 600px) {
+            .main-card {
+                padding: 1.5rem;
+            }
+            .word-card {
+                padding: 0.8rem 1rem;
+                gap: 0.4rem 0;
+            }
+            .portuguese {
+                font-size: 1.3rem;
+                min-width: 70px;
+            }
+            .translations {
+                gap: 0.4rem 1rem;
+                flex: 1 1 100%;
+                justify-content: flex-start;
+            }
+            .trans-item {
+                font-size: 0.9rem;
+                padding: 0.1rem 0.8rem;
+            }
+            .voice-btn {
+                width: 38px;
+                height: 38px;
+                font-size: 1.1rem;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+
+    <h1>
+        <i class="fas fa-language" style="color:#b28b74;"></i> 
+        Portuguese <span style="font-weight:300; font-size:1.6rem; margin-left: 4px;">🇵🇹</span>
+        <small>beginner</small>
+    </h1>
+
+    <div class="subhead">
+        <span><i class="fas fa-globe-americas"></i> English · Swahili</span>
+        <span><i class="fas fa-volume-up"></i> click 🔊 to hear</span>
+        <span><i class="fas fa-microphone-alt"></i> spoken in Swahili style</span>
+    </div>
+
+    <!-- vocabulary list -->
+    <div class="vocab-grid" id="vocabContainer">
+        <!-- Cards will be injected by JS -->
+    </div>
+
+    <div class="info-note">
+        <i class="fas fa-info-circle"></i> Swahili pronunciation is written informally to help you speak naturally.
+    </div>
+
+    <footer>
+        <span><i class="far fa-circle"></i> 12 common words</span>
+        <span><i class="fas fa-headphones"></i> browser speech synthesis</span>
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // ----- VOCABULARY DATA -----
+        // Portuguese, English, Swahili (informal pronunciation)
+        const words = [
+            { pt: "Olá", en: "Hello", sw: "O-la" },
+            { pt: "Bom dia", en: "Good morning", sw: "Bong dee-ah" },
+            { pt: "Obrigado", en: "Thank you (masc.)", sw: "Ob-ree-gah-doo" },
+            { pt: "Obrigada", en: "Thank you (fem.)", sw: "Ob-ree-gah-dah" },
+            { pt: "Por favor", en: "Please", sw: "Por fah-vor" },
+            { pt: "Sim", en: "Yes", sw: "Seeng" },
+            { pt: "Não", en: "No", sw: "Noung" },
+            { pt: "Água", en: "Water", sw: "Ah-goo-ah" },
+            { pt: "Pão", en: "Bread", sw: "Pown" },
+            { pt: "Café", en: "Coffee", sw: "Kah-feh" },
+            { pt: "Leite", en: "Milk", sw: "Lay-teh" },
+            { pt: "Tchau", en: "Bye", sw: "Chow" }
+        ];
+
+        const container = document.getElementById('vocabContainer');
+
+        // --- helper: speak text with Portuguese accent (pt-PT) ---
+        function speakPortuguese(text) {
+            if (!window.speechSynthesis) {
+                alert("Seu navegador não suporta síntese de voz. 😢");
+                return;
+            }
+            // Cancel any ongoing speech
+            window.speechSynthesis.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'pt-PT';          // European Portuguese
+            utterance.rate = 0.85;              // slightly slower for beginners
+            utterance.pitch = 1.05;
+            utterance.volume = 1;
+
+            // Try to pick a Portuguese voice if available
+            const voices = window.speechSynthesis.getVoices();
+            const ptVoice = voices.find(voice => voice.lang.includes('pt'));
+            if (ptVoice) utterance.voice = ptVoice;
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // --- build cards ---
+        function renderCards() {
+            container.innerHTML = '';
+            words.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'word-card';
+
+                // Portuguese + flag icon (inline)
+                const ptDiv = document.createElement('div');
+                ptDiv.className = 'portuguese';
+                ptDiv.innerHTML = `${item.pt} <i class="fas fa-flag" style="font-size:0.7rem; opacity:0.5;"></i>`;
+
+                // Translations container
+                const transDiv = document.createElement('div');
+                transDiv.className = 'translations';
+
+                // English
+                const enSpan = document.createElement('span');
+                enSpan.className = 'trans-item';
+                enSpan.innerHTML = `<span class="lang">EN</span> <span class="text">${item.en}</span>`;
+
+                // Swahili (with informal pronunciation)
+                const swSpan = document.createElement('span');
+                swSpan.className = 'trans-item';
+                swSpan.innerHTML = `<span class="lang">SW</span> <span class="swahili-pronounce">${item.sw}</span>`;
+
+                transDiv.appendChild(enSpan);
+                transDiv.appendChild(swSpan);
+
+                // Voice button
+                const voiceBtn = document.createElement('button');
+                voiceBtn.className = 'voice-btn';
+                voiceBtn.setAttribute('aria-label', `Ouvir "${item.pt}"`);
+                voiceBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+
+                // click event: speak Portuguese word
+                voiceBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    speakPortuguese(item.pt);
+                });
+
+                // Assemble card
+                card.appendChild(ptDiv);
+                card.appendChild(transDiv);
+                card.appendChild(voiceBtn);
+
+                container.appendChild(card);
+            });
+        }
+
+        // --- load voices (some browsers need user interaction to load voices) ---
+        // We also call onvoiceschanged to be safe.
+        if (window.speechSynthesis) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                // just to ensure voices are loaded, no action needed
+                console.log('Voices updated');
+            };
+        }
+
+        // --- initial render ---
+        renderCards();
+
+        // --- extra: speak on page load? no, only on button click ---
+
+        // --- small improvement: if speechSynthesis is not supported, show message ---
+        if (!window.speechSynthesis) {
+            const infoNote = document.querySelector('.info-note');
+            if (infoNote) {
+                infoNote.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Seu navegador não suporta voz.';
+            }
+        }
+
+        // (optional) when any voice button is clicked, we already handle it.
+        // Also handle case where user clicks after voices loaded – fine.
+    })();
+</script>
+<!-- ensure voices are loaded on first user interaction (some browsers) -->
+<!-- additional click listener on body to trigger voice loading if needed -->
+<script>
+    (function secondPass() {
+        // Some browsers require a user gesture to load voices.
+        // We'll trigger a silent voice load on first click anywhere.
+        let voicesLoaded = false;
+        function loadVoices() {
+            if (voicesLoaded) return;
+            if (window.speechSynthesis) {
+                // This forces the browser to populate voice list
+                const dummy = new SpeechSynthesisUtterance(' ');
+                dummy.volume = 0;
+                window.speechSynthesis.speak(dummy);
+                window.speechSynthesis.cancel();
+                voicesLoaded = true;
+                console.log('Voice engine initialized (silent)');
+            }
+        }
+
+        document.addEventListener('click', function initVoices() {
+            loadVoices();
+            document.removeEventListener('click', initVoices);
+        }, { once: true });
+
+        // Also try on touch for mobile
+        document.addEventListener('touchstart', function initVoicesTouch() {
+            loadVoices();
+            document.removeEventListener('touchstart', initVoicesTouch);
+        }, { once: true });
+    })();
+</script>
+
+</body>
+</html>
